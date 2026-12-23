@@ -49,6 +49,7 @@ sequenceDiagram
 - Every check runs before anyone is asked to approve, so an approval never publishes an untested build.
 - The `npm` environment needs a maintainer's approval.
 - A published npm version cannot be reused, even after it is unpublished.
+- After a release is published, the `issues` workflow comments the version on every issue fixed in it and closes them.
 
 ## First release
 

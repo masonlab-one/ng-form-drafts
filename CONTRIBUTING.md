@@ -14,6 +14,8 @@ Thanks for helping. A few rules keep the package small and dependable:
    `npm run build && npm run api:update` and commit `etc/`), and if an export has no doc comment. Before 1.0.0 a minor
    version may break it; from 1.0.0 on, a breaking change needs a new major version.
 5. **Changelog.** Add a line under `[Unreleased]` in `CHANGELOG.md`.
+6. **Link the issue.** Write `For #16` on its own line in the pull request, not `Fixes #16`: an issue closes when the
+   release with its fix is published, not at merge.
 
 No contributor licence agreement is needed: contributions are accepted under the project's MIT OR Apache-2.0 licence.
 
