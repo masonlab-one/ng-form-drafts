@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # One pull request a week for every npm update (Angular packages and tooling move together).
+    groups:
+      npm:
+        patterns: ['*']
+    ignore:
+      # Angular's compiler pins a TypeScript minor range (@angular/build 22 needs >=6.0 <6.1). TypeScript moves
+      # with the Angular upgrade, not on its own.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      # Type definitions follow the Node.js major CI and releases run on (24), so newer-Node APIs can't slip in.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ['*']

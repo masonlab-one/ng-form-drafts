@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "cli": {
+    "analytics": false,
+    "packageManager": "npm"
+  },
+  "newProjectRoot": "lib",
+  "projects": {
+    "ng-form-drafts": {
+      "projectType": "library",
+      "root": "lib",
+      "sourceRoot": "lib/src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:library",
+          "options": {
+            "tsConfig": "tsconfig.lib.json",
+            "outputPath": "dist",
+            "compilationMode": "partial",
+            "assets": [
+              { "glob": "{README.md,LICENSE-MIT,LICENSE-APACHE,NOTICE,CHANGELOG.md}", "input": ".", "output": "." }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

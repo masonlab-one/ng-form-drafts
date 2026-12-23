@@ -1,0 +1,30 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022", "DOM"],
+    "strict": true,
+    "noImplicitOverride": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": false,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "paths": {
+      "@masonlab/ng-form-drafts": ["./lib/src/public-api.ts"],
+      "@masonlab/ng-form-drafts/forms": ["./lib/forms/src/public-api.ts"],
+      "@masonlab/ng-form-drafts/router": ["./lib/router/src/public-api.ts"],
+      "@masonlab/ng-form-drafts/indexeddb": ["./lib/indexeddb/src/public-api.ts"]
+    },
+    "types": ["vitest/globals", "node"]
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true,
+    "strictInjectionParameters": true
+  },
+  "include": ["lib/**/*.ts", "test/**/*.ts", "vitest.config.ts"]
+}

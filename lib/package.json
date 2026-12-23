@@ -1,0 +1,55 @@
+{
+  "name": "@masonlab/ng-form-drafts",
+  "version": "0.1.0",
+  "description": "Keep unsaved Angular form edits as drafts per user and record, offer them back, and ask before leaving unsaved changes.",
+  "keywords": [
+    "angular",
+    "forms",
+    "signal-forms",
+    "reactive-forms",
+    "signals",
+    "draft",
+    "autosave",
+    "unsaved-changes",
+    "can-deactivate",
+    "session-storage",
+    "local-storage",
+    "indexeddb"
+  ],
+  "license": "MIT OR Apache-2.0",
+  "author": "MasonLab",
+  "homepage": "https://docs.masonlab.one/packages/ng-form-drafts/",
+  "bugs": "https://github.com/masonlab-one/ng-form-drafts/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/masonlab-one/ng-form-drafts.git"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=20.0.0 <23.0.0",
+    "@angular/forms": ">=20.0.0 <23.0.0",
+    "@angular/router": ">=20.0.0 <23.0.0",
+    "rxjs": "^7.4.0"
+  },
+  "peerDependenciesMeta": {
+    "@angular/forms": {
+      "optional": true
+    },
+    "@angular/router": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "exports": {
+    ".": "./src/public-api.ts",
+    "./forms": "./forms/src/public-api.ts",
+    "./router": "./router/src/public-api.ts",
+    "./indexeddb": "./indexeddb/src/public-api.ts"
+  }
+}
