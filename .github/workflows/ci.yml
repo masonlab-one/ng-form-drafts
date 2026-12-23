@@ -1,0 +1,52 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  # The job name is the required status check in the branch ruleset: keep it `node`.
+  node:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package links point at the docs site
+        run: |
+          grep -q '"homepage": "https://docs.masonlab.one/packages/ng-form-drafts/"' lib/package.json || { echo "::error::homepage in lib/package.json must be https://docs.masonlab.one/packages/ng-form-drafts/"; exit 1; }
+          grep -qF "https://docs.masonlab.one/packages/ng-form-drafts/" README.md || { echo "::error::README.md must link https://docs.masonlab.one/packages/ng-form-drafts/"; exit 1; }
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run api
+      - run: npm run lint:package
+      - run: mkdir -p artifacts && npm pack ./dist --pack-destination artifacts
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: artifacts/*.tgz
+
+  # The package supports every Angular major in its peer range; run the tests on each older one too.
+  compat:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        angular: [20, 21]
+    name: compat (Angular ${{ matrix.angular }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/use-angular.mjs ${{ matrix.angular }}
+      - run: npm install --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test

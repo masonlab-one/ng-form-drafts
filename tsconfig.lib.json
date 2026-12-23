@@ -1,0 +1,20 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/lib",
+    "declarationMap": false,
+    "inlineSources": true,
+    "types": [],
+    "paths": {
+      "@masonlab/ng-form-drafts": ["./lib/src/public-api.ts"],
+      "@masonlab/ng-form-drafts/forms": ["./lib/forms/src/public-api.ts"],
+      "@masonlab/ng-form-drafts/router": ["./lib/router/src/public-api.ts"],
+      "@masonlab/ng-form-drafts/indexeddb": ["./lib/indexeddb/src/public-api.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "compilationMode": "partial"
+  },
+  "include": ["lib/**/*.ts"],
+  "exclude": ["**/*.spec.ts"]
+}
